@@ -907,11 +907,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (submitBtn) submitBtn.disabled = false;
 
       // Exibe o comprovante com QR Code e a cor da equipe
-      const qrData = encodeURIComponent(`Acampamento Reconectados 2027 | Código: ${codigo} | Nome: ${nome} | Igreja: ${igreja} | ${equipe.nome} | Ingressos: ${totalCount} | Total: ${formatBRL(totalAmount)}`);
+      const nomesResumo = participantes.map(p => p.nome).join(', ');
+      const qrData = encodeURIComponent(`Acampamento Reconectados 2027 | Código: ${codigo} | Participantes: ${nomesResumo} | Igreja: ${igreja} | ${equipe.nome} | Ingressos: ${totalCount} | Total: ${formatBRL(totalAmount)}`);
       document.getElementById('comprovante-qr').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${qrData}`;
       document.getElementById('comprovante-codigo').textContent = codigo;
-      const nomesResumo = participantes.map(p => p.nome).join(', ');
-      document.getElementById('comprovante-resumo').textContent = `${nomesResumo} (${igreja}) — ${totalCount} ingresso(s) • ${formatBRL(totalAmount)}`;
+      document.getElementById('comprovante-resumo').innerHTML = `<strong>Participantes:</strong> ${nomesResumo}<br><span class="text-on-surface-variant">${igreja} — ${totalCount} ingresso(s) • ${formatBRL(totalAmount)}</span>`;
       const badge = document.getElementById('comprovante-equipe-badge');
       badge.textContent = equipe.nome;
       badge.style.backgroundColor = equipe.cor;
